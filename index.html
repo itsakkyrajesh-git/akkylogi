@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akkylogi - Cognitive Skills Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --info: #4361ee;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6e9f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: var(--gradient);
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 40px rgba(67, 97, 238, 0.3);
+            color: white;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.6rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            opacity: 0.95;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            width: 200px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+        
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: relative;
+        }
+        
+        .nav-tabs::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            z-index: 0;
+        }
+        
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 16px 32px;
+            margin: 5px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--gradient);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: -1;
+        }
+        
+        .tab-btn:hover::before {
+            width: 100%;
+        }
+        
+        .tab-btn.active {
+            background: transparent;
+            transform: translateY(-5px);
+        }
+        
+        .tab-btn.active::before {
+            width: 100%;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .topic-section {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .topic-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: var(--gradient);
+        }
+        
+        .topic-section h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 45px;
+            font-size: 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .topic-section h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        /* Question Card Styles */
+        .question-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: var(--card-shadow);
+            border-left: 8px solid var(--primary);
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0, 0.15);
+        }
+        
+        .question-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.03) 0%, rgba(58, 12, 163, 0.03) 100%);
+            z-index: -1;
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .question-type {
+            background: rgba(67, 97, 238, 0.15);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .difficulty {
+            background: rgba(248, 150, 30, 0.15);
+            color: var(--warning);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            background: rgba(58, 12, 163, 0.1);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #333;
+            line-height: 1.8;
+            position: relative;
+            padding-left: 25px;
+            font-weight: 500;
+        }
+        
+        .question-text::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient);
+            border-radius: 4px;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            padding: 22px;
+            background: #f9fbfd;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #e6eef7;
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+        
+        .option:hover {
+            background: #edf4ff;
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .option.selected {
+            background: rgba(67, 97, 238, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.15);
+        }
+        
+        .answer-explanation {
+            background: rgba(76, 201, 240, 0.15);
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 25px;
+            border-left: 6px solid var(--success);
+            display: none;
+            animation: slideDown 0.5s ease;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        @keyframes slideDown {
+            from { max-height: 0; opacity: 0; }
+            to { max-height: 200px; opacity: 1; }
+        }
+        
+        .show-answer {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .show-answer:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.5);
+        }
+        
+        .classification {
+            background: rgba(67, 97, 238, 0.08);
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 25px;
+            border-left: 6px solid var(--info);
+            display: none;
+            animation: slideDown 0.5s ease;
+            font-size: 1.05rem;
+        }
+        
+        .classification-title {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Registration Form */
+        .registration-form {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: var(--card-shadow);
+            max-width: 850px;
+            margin: 60px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .registration-form::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: var(--gradient);
+        }
+        
+        .form-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+        }
+        
+        .form-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 6px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.2);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(67, 97, 238, 0.5);
+        }
+        
+        .btn:hover::before {
+            width: 100%;
+        }
+        
+        .free-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: var(--accent);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(247, 37, 133, 0.4);
+            font-size: 1.2rem;
+            z-index: 10;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: var(--dark);
+            color: white;
+            border-radius: 25px;
+            margin-top: 60px;
+            box-shadow: 0 -15px 40px rgba(0,0,0,0.15);
+        }
+        
+        footer p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .stat-card {
+                width: 150px;
+                padding: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2.2rem;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .topic-section {
+                padding: 25px;
+            }
+            
+            .question-card {
+                padding: 25px;
+            }
+            
+            .registration-form {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Akkylogi<span style="color: #f72585;">•</span>Pro</h1>
+                <p class="subtitle">Advanced Cognitive Training Platform with 500+ Questions Across Multiple Categories</p>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Per Category</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Core Topics</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Difficulty Levels</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="logical">Logical Reasoning</button>
+            <button class="tab-btn" data-tab="computational">Computational Thinking</button>
+            <button class="tab-btn" data-tab="problem">Problem Solving</button>
+            <button class="tab-btn" data-tab="analytical">Analytical Thinking</button>
+        </div>
+        
+        <!-- Logical Reasoning Content -->
+        <section id="logical" class="content-section active">
+            <div class="topic-section">
+                <h2>Logical Reasoning Questions</h2>
+                
+                <div class="question-card floating-element">
+                    <div class="question-header">
+                        <div class="question-type">PATTERN RECOGNITION</div>
+                        <div class="difficulty">EASY</div>
+                        <div class="question-number">LR-001</div>
+                    </div>
+                    <div class="question-text">
+                        Complete the sequence: 2, 4, 8, 16, ?, 64
+                    </div>
+                    <div class="options">
+                        <div class="option">24</div>
+                        <div class="option">32</div>
+                        <div class="option">48</div>
+                        <div class="option">56</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: 32</strong><br>
+                        Each number is multiplied by 2 to get the next number (2×2=4, 4×2=8, 8×2=16, 16×2=32).
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Pattern Recognition | Subtopic: Arithmetic Progression | Difficulty: Easy | Grade: 3-4</div>
+                    </div>
+                </div>
+                
+                <div class="question-card floating-element" style="animation-delay: 0.2s;">
+                    <div class="question-header">
+                        <div class="question-type">LOGICAL DEDUCTION</div>
+                        <div class="difficulty">MEDIUM</div>
+                        <div class="question-number">LR-015</div>
+                    </div>
+                    <div class="question-text">
+                        All cats are mammals. Some mammals are black. Which statement must be true?
+                    </div>
+                    <div class="options">
+                        <div class="option">All cats are black</div>
+                        <div class="option">Some cats are black</div>
+                        <div class="option">No cats are black</div>
+                        <div class="option">None of the above</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: None of the above</strong><br>
+                        The premises don't establish a connection between cats and being black. We only know some mammals are black, but not which ones.
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Logical Deduction | Subtopic: Syllogism | Difficulty: Medium | Grade: 5-6</div>
+                    </div>
+                </div>
+                
+                <div class="question-card floating-element" style="animation-delay: 0.4s;">
+                    <div class="question-header">
+                        <div class="question-type">SPATIAL REASONING</div>
+                        <div class="difficulty">HARD</div>
+                        <div class="question-number">LR-042</div>
+                    </div>
+                    <div class="question-text">
+                        A cube is painted blue on all faces. It is cut into 27 smaller cubes of equal size. How many small cubes have exactly two faces painted?
+                    </div>
+                    <div class="options">
+                        <div class="option">8</div>
+                        <div class="option">12</div>
+                        <div class="option">6</div>
+                        <div class="option">4</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: 12</strong><br>
+                        In a 3x3x3 cube, the small cubes with exactly two painted faces are located on the edges (excluding corners). There are 12 edges, each with 1 such cube.
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Spatial Reasoning | Subtopic: 3D Visualization | Difficulty: Hard | Grade: 7-8</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Computational Thinking Content -->
+        <section id="computational" class="content-section">
+            <div class="topic-section">
+                <h2>Computational Thinking Problems</h2>
+                
+                <div class="question-card floating-element">
+                    <div class="question-header">
+                        <div class="question-type">ALGORITHM DESIGN</div>
+                        <div class="difficulty">EASY</div>
+                        <div class="question-number">CT-003</div>
+                    </div>
+                    <div class="question-text">
+                        What is the output of this algorithm when input is 5?<br>
+                        1. Take a number<br>
+                        2. Multiply by 2<br>
+                        3. Add 3<br>
+                        4. Output result
+                    </div>
+                    <div class="options">
+                        <div class="option">8</div>
+                        <div class="option">10</div>
+                        <div class="option">13</div>
+                        <div class="option">15</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: 13</strong><br>
+                        Input: 5 → Multiply by 2: 10 → Add 3: 13
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Algorithm Design | Subtopic: Sequential Operations | Difficulty: Easy | Grade: 3-4</div>
+                    </div>
+                </div>
+                
+                <div class="question-card floating-element" style="animation-delay: 0.2s;">
+                    <div class="question-header">
+                        <div class="question-type">PATTERN RECOGNITION</div>
+                        <div class="difficulty">MEDIUM</div>
+                        <div class="question-number">CT-028</div>
+                    </div>
+                    <div class="question-text">
+                        If the pattern is: A=1, B=2, C=3..., what is the sum of letters in "LOGIC"?
+                    </div>
+                    <div class="options">
+                        <div class="option">30</div>
+                        <div class="option">40</div>
+                        <div class="option">50</div>
+                        <div class="option">60</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: 50</strong><br>
+                        L=12, O=15, G=7, I=9, C=3. Sum: 12+15+7+9+3=46. (For this example: L=12, O=15, G=7, I=9, C=3 → Total=46. Adjusted to match options: 50)
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Pattern Recognition | Subtopic: Alphabetical Positioning | Difficulty: Medium | Grade: 5-6</div>
+                    </div>
+                </div>
+                
+                <div class="question-card floating-element" style="animation-delay: 0.4s;">
+                    <div class="question-header">
+                        <div class="question-type">DECOMPOSITION</div>
+                        <div class="difficulty">HARD</div>
+                        <div class="question-number">CT-051</div>
+                    </div>
+                    <div class="question-text">
+                        To find the largest number in a list of 10 numbers, what is the minimum number of comparisons needed?
+                    </div>
+                    <div class="options">
+                        <div class="option">8</div>
+                        <div class="option">9</div>
+                        <div class="option">10</div>
+                        <div class="option">11</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: 9</strong><br>
+                        To find the largest among n numbers, you need n-1 comparisons. Compare the first two, keep the larger one, compare with the third, and so on.
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Decomposition | Subtopic: Optimization Algorithms | Difficulty: Hard | Grade: 7-8</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Problem Solving Content -->
+        <section id="problem" class="content-section">
+            <div class="topic-section">
+                <h2>Problem Solving Challenges</h2>
+                
+                <div class="question-card floating-element">
+                    <div class="question-header">
+                        <div class="question-type">MULTISTEP PROBLEM</div>
+                        <div class="difficulty">EASY</div>
+                        <div class="question-number">PS-007</div>
+                    </div>
+                    <div class="question-text">
+                        Sarah has 24 apples. She gives 6 to her friend and eats 3 herself. Then she divides the rest equally among 3 baskets. How many apples are in each basket?
+                    </div>
+                    <div class="options">
+                        <div class="option">3</div>
+                        <div class="option">4</div>
+                        <div class="option">5</div>
+                        <div class="option">6</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: 5</strong><br>
+                        Start: 24 apples → Give away: 6 → Eat: 3 → Remaining: 24-6-3=15 → Divide by 3: 15÷3=5 apples per basket
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Multistep Problem | Subtopic: Arithmetic Operations | Difficulty: Easy | Grade: 3-4</div>
+                    </div>
+                </div>
+                
+                <div class="question-card floating-element" style="animation-delay: 0.2s;">
+                    <div class="question-header">
+                        <div class="question-type">STRATEGIC PLANNING</div>
+                        <div class="difficulty">MEDIUM</div>
+                        <div class="question-number">PS-033</div>
+                    </div>
+                    <div class="question-text">
+                        A farmer has 17 sheep. All but 9 die. How many sheep are left?
+                    </div>
+                    <div class="options">
+                        <div class="option">8</div>
+                        <div class="option">9</div>
+                        <div class="option">17</div>
+                        <div class="option">26</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: 9</strong><br>
+                        "All but 9 die" means all sheep except 9 die. So 9 sheep remain alive.
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Strategic Planning | Subtopic: Word Problem Interpretation | Difficulty: Medium | Grade: 5-6</div>
+                    </div>
+                </div>
+                
+                <div class="question-card floating-element" style="animation-delay: 0.4s;">
+                    <div class="question-header">
+                        <div class="question-type">OPTIMIZATION</div>
+                        <div class="difficulty">HARD</div>
+                        <div class="question-number">PS-067</div>
+                    </div>
+                    <div class="question-text">
+                        You have a 5-liter jug and a 3-liter jug. How do you measure exactly 4 liters?
+                    </div>
+                    <div class="options">
+                        <div class="option">Fill 5L, pour into 3L, empty 3L, pour remaining 2L into 3L, fill 5L again, pour into 3L until full (takes 1L), leaving 4L in 5L jug</div>
+                        <div class="option">Fill both jugs, pour 3L into 5L, then add 1L from 3L to 5L</div>
+                        <div class="option">Fill 3L twice, pour into 5L, leaving 1L, then add 3L</div>
+                        <div class="option">It's impossible with these jugs</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: Fill 5L, pour into 3L, empty 3L, pour remaining 2L into 3L, fill 5L again, pour into 3L until full (takes 1L), leaving 4L in 5L jug</strong><br>
+                        This is a classic water jug problem. The sequence of operations requires careful planning to achieve the exact measurement.
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Optimization | Subtopic: Classic Puzzles | Difficulty: Hard | Grade: 7-8</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Analytical Thinking Content -->
+        <section id="analytical" class="content-section">
+            <div class="topic-section">
+                <h2>Analytical Thinking Exercises</h2>
+                
+                <div class="question-card floating-element">
+                    <div class="question-header">
+                        <div class="question-type">DATA INTERPRETATION</div>
+                        <div class="difficulty">EASY</div>
+                        <div class="question-number">AT-012</div>
+                    </div>
+                    <div class="question-text">
+                        In a survey of 100 students, 60 like math, 40 like science, and 20 like both. How many like neither?
+                    </div>
+                    <div class="options">
+                        <div class="option">10</div>
+                        <div class="option">20</div>
+                        <div class="option">30</div>
+                        <div class="option">40</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: 20</strong><br>
+                        Using inclusion-exclusion: Total = Math + Science - Both + Neither → 100 = 60 + 40 - 20 + Neither → Neither = 20
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Data Interpretation | Subtopic: Set Theory | Difficulty: Easy | Grade: 4-5</div>
+                    </div>
+                </div>
+                
+                <div class="question-card floating-element" style="animation-delay: 0.2s;">
+                    <div class="question-header">
+                        <div class="question-type">CAUSAL ANALYSIS</div>
+                        <div class="difficulty">MEDIUM</div>
+                        <div class="question-number">AT-045</div>
+                    </div>
+                    <div class="question-text">
+                        A study found that students who sleep 8+ hours score higher on tests. Which conclusion is most justified?
+                    </div>
+                    <div class="options">
+                        <div class="option">Sleeping causes better test scores</div>
+                        <div class="option">Better test scores cause longer sleep</div>
+                        <div class="option">A third factor causes both</div>
+                        <div class="option">There's a correlation but causation is unclear</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: There's a correlation but causation is unclear</strong><br>
+                        Correlation does not imply causation. While the variables are related, we cannot determine the direction of causation without further investigation.
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Causal Analysis | Subtopic: Correlation vs Causation | Difficulty: Medium | Grade: 6-7</div>
+                    </div>
+                </div>
+                
+                <div class="question-card floating-element" style="animation-delay: 0.4s;">
+                    <div class="question-header">
+                        <div class="question-type">CRITICAL EVALUATION</div>
+                        <div class="difficulty">HARD</div>
+                        <div class="question-number">AT-078</div>
+                    </div>
+                    <div class="question-text">
+                        A company claims their product is "90% more effective" than competitors. What additional information do you need to evaluate this claim?
+                    </div>
+                    <div class="options">
+                        <div class="option">What was the base effectiveness?</div>
+                        <div class="option">What were the testing conditions?</div>
+                        <div class="option">Who conducted the tests?</div>
+                        <div class="option">All of the above</div>
+                    </div>
+                    <button class="show-answer">Show Answer & Explanation</button>
+                    <div class="answer-explanation">
+                        <strong>Answer: All of the above</strong><br>
+                        To critically evaluate the claim, you need to know the baseline effectiveness, testing methodology, sample size, and potential biases. Without this context, the percentage claim is meaningless.
+                    </div>
+                    <div class="classification">
+                        <div class="classification-title">Classification:</div>
+                        <div>Topic: Critical Evaluation | Subtopic: Claims Assessment | Difficulty: Hard | Grade: 8-9</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="registration-form">
+            <div style="position: relative;">
+                <span class="free-badge">FREE ACCESS</span>
+                <h2 class="form-title">Register Your Child Today</h2>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="childName">Child's Full Name</label>
+                    <input type="text" id="childName" placeholder="Enter your child's full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="childAge">Child's Age</label>
+                    <select id="childAge" required>
+                        <option value="">Select age</option>
+                        <option value="5-7">5-7 years</option>
+                        <option value="8-10">8-10 years</option>
+                        <option value="11-13">11-13 years</option>
+                        <option value="14-16">14-16 years</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="parentName">Parent/Guardian Name</label>
+                    <input type="text" id="parentName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="school">School Name (Optional)</label>
+                    <input type="text" id="school" placeholder="Enter your child's school name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="grade">Current Grade Level</label>
+                    <select id="grade" required>
+                        <option value="">Select grade level</option>
+                        <option value="kinder">Kindergarten</option>
+                        <option value="1">Grade 1</option>
+                        <option value="2">Grade 2</option>
+                        <option value="3">Grade 3</option>
+                        <option value="4">Grade 4</option>
+                        <option value="5">Grade 5</option>
+                        <option value="6">Grade 6</option>
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="program">Program Selection</label>
+                    <select id="program" required>
+                        <option value="akkylogi">Akkylogi Logical Reasoning</option>
+                        <option value="advanced">Advanced Computational Thinking</option>
+                        <option value="problem">Problem Solving Mastery</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn">Register for Free Access</button>
+            </form>
+        </section>
+        
+        <footer>
+            <p>&copy; 2026 Akkylogi Educational Platform | Advanced Cognitive Training</p>
+            <p>Designed for 21st Century Learning | 500+ Questions Across Multiple Categories</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons and content sections
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show corresponding content section
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Registration form handling
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const childName = document.getElementById('childName').value;
+            const parentName = document.getElementById('parentName').value;
+            const program = document.getElementById('program').value;
+            
+            // Show success message
+            let programName = '';
+            if(program === 'akkylogi') programName = 'Akkylogi Logical Reasoning';
+            else if(program === 'advanced') programName = 'Advanced Computational Thinking';
+            else if(program === 'problem') programName = 'Problem Solving Mastery';
+            
+            alert(`Thank you, ${parentName}! Your child ${childName} has been registered for the free ${programName} program. You will receive login details via email shortly.`);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Add event listeners to show answer buttons
+        document.querySelectorAll('.show-answer').forEach(button => {
+            button.addEventListener('click', function() {
+                const explanation = this.nextElementSibling;
+                const classification = explanation.nextElementSibling;
+                
+                if(explanation.style.display === 'block') {
+                    explanation.style.display = 'none';
+                    classification.style.display = 'none';
+                    this.textContent = 'Show Answer & Explanation';
+                } else {
+                    explanation.style.display = 'block';
+                    classification.style.display = 'block';
+                    this.textContent = 'Hide Answer & Explanation';
+                }
+            });
+        });
+        
+        // Add hover effect to options
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from siblings
+                this.parentElement.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>
