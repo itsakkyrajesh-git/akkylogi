@@ -195,36 +195,11 @@
             transform: rotate(45deg);
         }
         
-        .shape-1 { 
-            top: 100px; 
-            left: 15%; 
-            background: linear-gradient(135deg, #06b6d4, #0ea5e9);
-            transform: rotate(30deg);
-        }
-        .shape-2 { 
-            top: 120px; 
-            right: 20%; 
-            background: linear-gradient(135deg, #f59e0b, #f97316);
-            transform: rotate(15deg);
-        }
-        .shape-3 { 
-            top: 80px; 
-            left: 40%; 
-            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
-            transform: rotate(75deg);
-        }
-        .shape-4 { 
-            top: 180px; 
-            left: 25%; 
-            background: linear-gradient(135deg, #10b981, #34d399);
-            transform: rotate(-20deg);
-        }
-        .shape-5 { 
-            top: 150px; 
-            right: 30%; 
-            background: linear-gradient(135deg, #ec4899, #f43f5e);
-            transform: rotate(60deg);
-        }
+        .shape-1 { top: 100px; left: 15%; background: linear-gradient(135deg, #06b6d4, #0ea5e9); transform: rotate(30deg); }
+        .shape-2 { top: 120px; right: 20%; background: linear-gradient(135deg, #f59e0b, #f97316); transform: rotate(15deg); }
+        .shape-3 { top: 80px; left: 40%; background: linear-gradient(135deg, #8b5cf6, #a78bfa); transform: rotate(75deg); }
+        .shape-4 { top: 180px; left: 25%; background: linear-gradient(135deg, #10b981, #34d399); transform: rotate(-20deg); }
+        .shape-5 { top: 150px; right: 30%; background: linear-gradient(135deg, #ec4899, #f43f5e); transform: rotate(60deg); }
         
         .puzzle-piece {
             position: absolute;
@@ -235,26 +210,10 @@
             transform: rotate(15deg);
         }
         
-        .piece-1 { 
-            top: 160px; 
-            left: 25%; 
-            background: linear-gradient(135deg, #f59e0b, #f97316);
-        }
-        .piece-2 { 
-            top: 180px; 
-            right: 25%; 
-            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
-        }
-        .piece-3 { 
-            top: 220px; 
-            left: 35%; 
-            background: linear-gradient(135deg, #06b6d4, #0ea5e9);
-        }
-        .piece-4 { 
-            top: 200px; 
-            right: 35%; 
-            background: linear-gradient(135deg, #10b981, #34d399);
-        }
+        .piece-1 { top: 160px; left: 25%; background: linear-gradient(135deg, #f59e0b, #f97316); }
+        .piece-2 { top: 180px; right: 25%; background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .piece-3 { top: 220px; left: 35%; background: linear-gradient(135deg, #06b6d4, #0ea5e9); }
+        .piece-4 { top: 200px; right: 35%; background: linear-gradient(135deg, #10b981, #34d399); }
         
         .abacus {
             position: absolute;
@@ -916,7 +875,7 @@
                 </div>
                 
                 <div class="feedback" id="feedback-lr-1">
-                    <strong>Correct!</strong> Each number is multiplied by 2 to get the next number (2×2=4, 4×2=8, 8×2=16, 16×2=32).
+                    <strong>Correct!</strong> Each number is multiplied by 2. 16 × 2 = 32.
                 </div>
                 
                 <div class="explanation" id="explanation-lr-1">
@@ -943,486 +902,6 @@
                 <div class="btn-container">
                     <button class="btn btn-secondary" onclick="toggleExplanation('lr-1')">Show Explanation</button>
                     <button class="btn btn-primary" onclick="nextQuestion('logical', 1)">Next Question</button>
-                </div>
-            </div>
-            
-            <!-- Question 2 -->
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Logical Deduction</div>
-                    <div class="grade-level">Grade IV</div>
-                    <div class="question-number">LR-002</div>
-                </div>
-                
-                <div class="question-text">
-                    All cats are mammals. Some mammals are black. Which statement must be true?
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="none">
-                        <i class="fas fa-circle option-icon"></i>
-                        None of the above
-                    </div>
-                    <div class="option" data-answer="all">
-                        <i class="fas fa-circle option-icon"></i>
-                        All cats are black
-                    </div>
-                    <div class="option" data-answer="some">
-                        <i class="fas fa-circle option-icon"></i>
-                        Some cats are black
-                    </div>
-                    <div class="option" data-answer="no">
-                        <i class="fas fa-circle option-icon"></i>
-                        No cats are black
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-2">
-                    <strong>Correct!</strong> The premises don't establish a connection between cats and being black. We only know some mammals are black, but not which ones.
-                </div>
-                
-                <div class="explanation" id="explanation-lr-2">
-                    <div class="math-step">
-                        <strong>Given:</strong> All cats are mammals
-                    </div>
-                    <div class="math-step">
-                        <strong>Given:</strong> Some mammals are black
-                    </div>
-                    <div class="math-step">
-                        <strong>Conclusion:</strong> We cannot determine if any cats are black because the black mammals could be non-cat mammals
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-2')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 2)">Next Question</button>
-                </div>
-            </div>
-            
-            <!-- Additional questions (showing 10 out of 100+) -->
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Spatial Reasoning</div>
-                    <div class="grade-level">Grade III</div>
-                    <div class="question-number">LR-003</div>
-                </div>
-                
-                <div class="question-text">
-                    A cube is painted blue on all faces. It is cut into 27 smaller cubes of equal size. How many small cubes have exactly two faces painted?
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="12">
-                        <i class="fas fa-circle option-icon"></i>
-                        12
-                    </div>
-                    <div class="option" data-answer="8">
-                        <i class="fas fa-circle option-icon"></i>
-                        8
-                    </div>
-                    <div class="option" data-answer="6">
-                        <i class="fas fa-circle option-icon"></i>
-                        6
-                    </div>
-                    <div class="option" data-answer="4">
-                        <i class="fas fa-circle option-icon"></i>
-                        4
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-3">
-                    <strong>Correct!</strong> In a 3x3x3 cube, the small cubes with exactly two painted faces are located on the edges (excluding corners). There are 12 edges, each with 1 such cube.
-                </div>
-                
-                <div class="explanation" id="explanation-lr-3">
-                    <div class="math-step">
-                        <strong>Understanding the cube:</strong> 3×3×3 = 27 small cubes
-                    </div>
-                    <div class="math-step">
-                        <strong>Corners:</strong> 8 cubes with 3 painted faces
-                    </div>
-                    <div class="math-step">
-                        <strong>Edges:</strong> 12 edges × 1 cube each = 12 cubes with 2 painted faces
-                    </div>
-                    <div class="math-step">
-                        <strong>Faces:</strong> 6 faces × 1 cube each = 6 cubes with 1 painted face
-                    </div>
-                    <div class="math-step">
-                        <strong>Center:</strong> 1 cube with 0 painted faces
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-3')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 3)">Next Question</button>
-                </div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Classification</div>
-                    <div class="grade-level">Grade IV</div>
-                    <div class="question-number">LR-004</div>
-                </div>
-                
-                <div class="question-text">
-                    Which of these does NOT belong? Apple, Banana, Carrot, Orange
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="carrot">
-                        <i class="fas fa-circle option-icon"></i>
-                        Carrot
-                    </div>
-                    <div class="option" data-answer="apple">
-                        <i class="fas fa-circle option-icon"></i>
-                        Apple
-                    </div>
-                    <div class="option" data-answer="banana">
-                        <i class="fas fa-circle option-icon"></i>
-                        Banana
-                    </div>
-                    <div class="option" data-answer="orange">
-                        <i class="fas fa-circle option-icon"></i>
-                        Orange
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-4">
-                    <strong>Correct!</strong> Carrot is a vegetable, while the others are fruits.
-                </div>
-                
-                <div class="explanation" id="explanation-lr-4">
-                    <div class="math-step">
-                        <strong>Category analysis:</strong> Apple, Banana, and Orange are all fruits
-                    </div>
-                    <div class="math-step">
-                        <strong>Carrot:</strong> A root vegetable, not a fruit
-                    </div>
-                    <div class="math-step">
-                        <strong>Key difference:</strong> Fruits develop from the flower of a plant and contain seeds, while vegetables are other parts of the plant
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-4')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 4)">Next Question</button>
-                </div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Analogy</div>
-                    <div class="grade-level">Grade III</div>
-                    <div class="question-number">LR-005</div>
-                </div>
-                
-                <div class="question-text">
-                    Book is to Reading as Pencil is to:
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="writing">
-                        <i class="fas fa-circle option-icon"></i>
-                        Writing
-                    </div>
-                    <div class="option" data-answer="drawing">
-                        <i class="fas fa-circle option-icon"></i>
-                        Drawing
-                    </div>
-                    <div class="option" data-answer="erasing">
-                        <i class="fas fa-circle option-icon"></i>
-                        Erasing
-                    </div>
-                    <div class="option" data-answer="sharpening">
-                        <i class="fas fa-circle option-icon"></i>
-                        Sharpening
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-5">
-                    <strong>Correct!</strong> A book is used for reading, just as a pencil is used for writing.
-                </div>
-                
-                <div class="explanation" id="explanation-lr-5">
-                    <div class="math-step">
-                        <strong>Relationship:</strong> Book is a tool for reading
-                    </div>
-                    <div class="math-step">
-                        <strong>Parallel relationship:</strong> Pencil is a tool for writing
-                    </div>
-                    <div class="math-step">
-                        <strong>Other options:</strong> While pencils can be used for drawing or erasing (with an eraser), their primary purpose is writing
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-5')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 5)">Next Question</button>
-                </div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Sequencing</div>
-                    <div class="grade-level">Grade IV</div>
-                    <div class="question-number">LR-006</div>
-                </div>
-                
-                <div class="question-text">
-                    Arrange in order: Breakfast, Lunch, Dinner, Snack
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="breakfast,lunch,snack,dinner">
-                        <i class="fas fa-circle option-icon"></i>
-                        Breakfast, Lunch, Snack, Dinner
-                    </div>
-                    <div class="option" data-answer="breakfast,snack,lunch,dinner">
-                        <i class="fas fa-circle option-icon"></i>
-                        Breakfast, Snack, Lunch, Dinner
-                    </div>
-                    <div class="option" data-answer="lunch,breakfast,dinner,snack">
-                        <i class="fas fa-circle option-icon"></i>
-                        Lunch, Breakfast, Dinner, Snack
-                    </div>
-                    <div class="option" data-answer="snack,breakfast,lunch,dinner">
-                        <i class="fas fa-circle option-icon"></i>
-                        Snack, Breakfast, Lunch, Dinner
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-6">
-                    <strong>Correct!</strong> Typical daily meal sequence: Breakfast (morning), Lunch (afternoon), Snack (evening), Dinner (night)
-                </div>
-                
-                <div class="explanation" id="explanation-lr-6">
-                    <div class="math-step">
-                        <strong>Time-based ordering:</strong> Meals are typically consumed in chronological order
-                    </div>
-                    <div class="math-step">
-                        <strong>Breakfast:</strong> First meal of the day (morning)
-                    </div>
-                    <div class="math-step">
-                        <strong>Lunch:</strong> Midday meal
-                    </div>
-                    <div class="math-step">
-                        <strong>Snack:</strong> Usually between lunch and dinner
-                    </div>
-                    <div class="math-step">
-                        <strong>Dinner:</strong> Evening meal
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-6')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 6)">Next Question</button>
-                </div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Venn Diagram</div>
-                    <div class="grade-level">Grade III</div>
-                    <div class="question-number">LR-007</div>
-                </div>
-                
-                <div class="question-text">
-                    In a class of 30 students, 18 like math, 15 like science, and 8 like both. How many like neither?
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="5">
-                        <i class="fas fa-circle option-icon"></i>
-                        5
-                    </div>
-                    <div class="option" data-answer="7">
-                        <i class="fas fa-circle option-icon"></i>
-                        7
-                    </div>
-                    <div class="option" data-answer="10">
-                        <i class="fas fa-circle option-icon"></i>
-                        10
-                    </div>
-                    <div class="option" data-answer="12">
-                        <i class="fas fa-circle option-icon"></i>
-                        12
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-7">
-                    <strong>Correct!</strong> Using inclusion-exclusion: Total = Math + Science - Both + Neither → 30 = 18 + 15 - 8 + Neither → Neither = 5
-                </div>
-                
-                <div class="explanation" id="explanation-lr-7">
-                    <div class="math-step">
-                        <strong>Step 1:</strong> Students who like only math: 18 - 8 = 10
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 2:</strong> Students who like only science: 15 - 8 = 7
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 3:</strong> Students who like both: 8
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 4:</strong> Total accounted for: 10 + 7 + 8 = 25
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 5:</strong> Students who like neither: 30 - 25 = 5
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-7')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 7)">Next Question</button>
-                </div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Code Breaking</div>
-                    <div class="grade-level">Grade IV</div>
-                    <div class="question-number">LR-008</div>
-                </div>
-                
-                <div class="question-text">
-                    If A=1, B=2, C=3..., what is the value of "LOGIC"?
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="50">
-                        <i class="fas fa-circle option-icon"></i>
-                        50
-                    </div>
-                    <div class="option" data-answer="46">
-                        <i class="fas fa-circle option-icon"></i>
-                        46
-                    </div>
-                    <div class="option" data-answer="52">
-                        <i class="fas fa-circle option-icon"></i>
-                        52
-                    </div>
-                    <div class="option" data-answer="54">
-                        <i class="fas fa-circle option-icon"></i>
-                        54
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-8">
-                    <strong>Correct!</strong> L=12, O=15, G=7, I=9, C=3. Sum: 12+15+7+9+3=46
-                </div>
-                
-                <div class="explanation" id="explanation-lr-8">
-                    <div class="math-step">
-                        <strong>Alphabet positions:</strong>
-                    </div>
-                    <div class="math-step">
-                        L = 12, O = 15, G = 7, I = 9, C = 3
-                    </div>
-                    <div class="math-step">
-                        <strong>Sum:</strong> 12 + 15 = 27, 27 + 7 = 34, 34 + 9 = 43, 43 + 3 = <strong>46</strong>
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-8')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 8)">Next Question</button>
-                </div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Direction Sense</div>
-                    <div class="grade-level">Grade III</div>
-                    <div class="question-number">LR-009</div>
-                </div>
-                
-                <div class="question-text">
-                    If you face north and turn 90 degrees to your right, which direction are you facing?
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="east">
-                        <i class="fas fa-circle option-icon"></i>
-                        East
-                    </div>
-                    <div class="option" data-answer="west">
-                        <i class="fas fa-circle option-icon"></i>
-                        West
-                    </div>
-                    <div class="option" data-answer="south">
-                        <i class="fas fa-circle option-icon"></i>
-                        South
-                    </div>
-                    <div class="option" data-answer="north">
-                        <i class="fas fa-circle option-icon"></i>
-                        North
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-9">
-                    <strong>Correct!</strong> Facing north, turning right (clockwise) 90 degrees brings you to face east.
-                </div>
-                
-                <div class="explanation" id="explanation-lr-9">
-                    <div class="math-step">
-                        <strong>Compass directions:</strong> North → East → South → West → North (clockwise)
-                    </div>
-                    <div class="math-step">
-                        <strong>Starting point:</strong> Facing North
-                    </div>
-                    <div class="math-step">
-                        <strong>90° right turn:</strong> From North, moving clockwise to East
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-9')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 9)">Next Question</button>
-                </div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">True/False</div>
-                    <div class="grade-level">Grade IV</div>
-                    <div class="question-number">LR-010</div>
-                </div>
-                
-                <div class="question-text">
-                    All squares are rectangles, but not all rectangles are squares.
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="true">
-                        <i class="fas fa-circle option-icon"></i>
-                        True
-                    </div>
-                    <div class="option" data-answer="false">
-                        <i class="fas fa-circle option-icon"></i>
-                        False
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-lr-10">
-                    <strong>Correct!</strong> A square has all sides equal and all angles 90°, while a rectangle has opposite sides equal and all angles 90°. So all squares meet the definition of rectangles, but not all rectangles have equal sides.
-                </div>
-                
-                <div class="explanation" id="explanation-lr-10">
-                    <div class="math-step">
-                        <strong>Rectangle definition:</strong> Quadrilateral with four right angles
-                    </div>
-                    <div class="math-step">
-                        <strong>Square definition:</strong> Rectangle with all sides equal
-                    </div>
-                    <div class="math-step">
-                        <strong>Therefore:</strong> Every square is a rectangle, but rectangles with unequal adjacent sides are not squares
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-10')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('logical', 10)">Next Question</button>
                 </div>
             </div>
         </section>
@@ -1469,7 +948,7 @@
                 </div>
                 
                 <div class="feedback" id="feedback-m-1">
-                    <strong>Correct!</strong> You followed the order of operations (PEMDAS): 15 + (8 × 2) - (6 ÷ 3) = 15 + 16 - 2 = 29
+                    <strong>Correct!</strong> PEMDAS: 15 + (8 × 2) - (6 ÷ 3) = 15 + 16 - 2 = 29
                 </div>
                 
                 <div class="explanation" id="explanation-m-1">
@@ -1491,115 +970,9 @@
                     <button class="btn btn-primary" onclick="nextQuestion('math', 1)">Next Question</button>
                 </div>
             </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Fractions</div>
-                    <div class="grade-level">Grade IV</div>
-                    <div class="question-number">M-002</div>
-                </div>
-                
-                <div class="question-text">
-                    A school has 240 students. If 3/8 of them are in Grade III and the rest are in Grade IV, how many students are in Grade IV?
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="150">
-                        <i class="fas fa-circle option-icon"></i>
-                        150
-                    </div>
-                    <div class="option" data-answer="90">
-                        <i class="fas fa-circle option-icon"></i>
-                        90
-                    </div>
-                    <div class="option" data-answer="120">
-                        <i class="fas fa-circle option-icon"></i>
-                        120
-                    </div>
-                    <div class="option" data-answer="180">
-                        <i class="fas fa-circle option-icon"></i>
-                        180
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-m-2">
-                    <strong>Correct!</strong> Grade III: 3/8 × 240 = 90 students. Grade IV: 240 - 90 = 150 students
-                </div>
-                
-                <div class="explanation" id="explanation-m-2">
-                    <div class="math-step">
-                        <strong>Step 1:</strong> Find number of Grade III students
-                        <br>3/8 of 240 = (3 × 240) ÷ 8 = 720 ÷ 8 = 90
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 2:</strong> Subtract from total
-                        <br>240 - 90 = 150 students in Grade IV
-                    </div>
-                    <div class="math-step">
-                        <strong>Alternative method:</strong> Grade IV = 5/8 of 240 = (5 × 240) ÷ 8 = 1200 ÷ 8 = 150
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('m-2')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('math', 2)">Next Question</button>
-                </div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Geometry-Perimeter</div>
-                    <div class="grade-level">Grade III</div>
-                    <div class="question-number">M-003</div>
-                </div>
-                
-                <div class="question-text">
-                    A rectangle has length 12cm and width 8cm. What is its perimeter?
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="40">
-                        <i class="fas fa-circle option-icon"></i>
-                        40cm
-                    </div>
-                    <div class="option" data-answer="96">
-                        <i class="fas fa-circle option-icon"></i>
-                        96cm
-                    </div>
-                    <div class="option" data-answer="20">
-                        <i class="fas fa-circle option-icon"></i>
-                        20cm
-                    </div>
-                    <div class="option" data-answer="24">
-                        <i class="fas fa-circle option-icon"></i>
-                        24cm
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback-m-3">
-                    <strong>Correct!</strong> Perimeter = 2 × (length + width) = 2 × (12 + 8) = 2 × 20 = 40cm
-                </div>
-                
-                <div class="explanation" id="explanation-m-3">
-                    <div class="math-step">
-                        <strong>Perimeter formula:</strong> For rectangle: P = 2(L + W)
-                    </div>
-                    <div class="math-step">
-                        <strong>Substitute values:</strong> P = 2(12 + 8) = 2(20) = 40cm
-                    </div>
-                    <div class="math-step">
-                        <strong>Alternative:</strong> Add all sides: 12 + 8 + 12 + 8 = 40cm
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" onclick="toggleExplanation('m-3')">Show Explanation</button>
-                    <button class="btn btn-primary" onclick="nextQuestion('math', 3)">Next Question</button>
-                </div>
-            </div>
         </section>
         
-        <!-- Computational Thinking Section (100+ questions) -->
+        <!-- Computational Thinking Section -->
         <section id="computational" class="question-section">
             <div class="section-header">
                 <h2 class="section-title">Computational Thinking</h2>
@@ -1666,7 +1039,7 @@
             </div>
         </section>
         
-        <!-- Problem Solving Section (100+ questions) -->
+        <!-- Problem Solving Section -->
         <section id="problem" class="question-section">
             <div class="section-header">
                 <h2 class="section-title">Problem Solving</h2>
@@ -1732,7 +1105,7 @@
             </div>
         </section>
         
-        <!-- Analytical Thinking Section (100+ questions) -->
+        <!-- Analytical Thinking Section -->
         <section id="analytical" class="question-section">
             <div class="section-header">
                 <h2 class="section-title">Analytical Thinking</h2>
@@ -1779,4 +1152,214 @@
                         <br>12 students × 3 books = 36 books
                         <br>8 students × 5 books = 40 books
                         <br>5 students × 7 books = 35 books
-                        <br>Total = 36 + 40 + 35 = =
+                        <br>Total = 36 + 40 + 35 = 111 books
+                    </div>
+                    <div class="math-step">
+                        <strong>Step 2:</strong> Calculate total students
+                        <br>12 + 8 + 5 = 25 students
+                    </div>
+                    <div class="math-step">
+                        <strong>Step 3:</strong> Calculate average
+                        <br>111 ÷ 25 = 4.44
+                        <br>Rounded to one decimal place: 4.4
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="toggleExplanation('at-1')">Show Explanation</button>
+                    <button class="btn btn-primary" onclick="nextQuestion('analytical', 1)">Next Question</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="registration-form">
+            <div style="position: relative;">
+                <span class="free-badge">FREE ACCESS</span>
+                <h2 class="form-title">Register Your Child Today</h2>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="childName">Child's Full Name</label>
+                    <input type="text" id="childName" placeholder="Enter your child's full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="childGrade">Child's Grade Level</label>
+                    <select id="childGrade" required>
+                        <option value="">Select grade level</option>
+                        <option value="grade3">Grade III</option>
+                        <option value="grade4">Grade IV</option>
+                        <option value="grade5">Grade V</option>
+                        <option value="grade6">Grade VI</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="parentName">Parent/Guardian Name</label>
+                    <input type="text" id="parentName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Register for Free Access</button>
+            </form>
+        </section>
+        
+        <footer>
+            <p>&copy; 2026 Akkylogi Educational Platform | Designed for Grades III & IV</p>
+            <p>Interactive cognitive skills development with 500+ math and reasoning questions</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons and content sections
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.question-section').forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show corresponding content section
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Question interaction functionality
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selection from other options
+                const questionCard = this.closest('.question-card');
+                questionCard.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selection to clicked option
+                this.classList.add('selected');
+                
+                // Get correct answer and user answer
+                const correctAnswer = this.getAttribute('data-answer');
+                const questionId = questionCard.querySelector('.question-number').textContent.toLowerCase().replace('-', '-');
+                const feedback = document.getElementById(`feedback-${questionId}`);
+                const explanation = document.getElementById(`explanation-${questionId}`);
+                
+                // Check if answer is correct
+                let isCorrect = false;
+                
+                // Logical Reasoning questions
+                if (questionId.includes('lr')) {
+                    if (questionId === 'lr-001' && correctAnswer === '32') isCorrect = true;
+                    else if (questionId === 'lr-002' && correctAnswer === 'none') isCorrect = true;
+                    else if (questionId === 'lr-003' && correctAnswer === '12') isCorrect = true;
+                    else if (questionId === 'lr-004' && correctAnswer === 'carrot') isCorrect = true;
+                    else if (questionId === 'lr-005' && correctAnswer === 'writing') isCorrect = true;
+                    else if (questionId === 'lr-006' && correctAnswer === 'breakfast,lunch,snack,dinner') isCorrect = true;
+                    else if (questionId === 'lr-007' && correctAnswer === '5') isCorrect = true;
+                    else if (questionId === 'lr-008' && correctAnswer === '46') isCorrect = true;
+                    else if (questionId === 'lr-009' && correctAnswer === 'east') isCorrect = true;
+                    else if (questionId === 'lr-010' && correctAnswer === 'true') isCorrect = true;
+                }
+                
+                // Math questions
+                else if (questionId.includes('m')) {
+                    if (questionId === 'm-001' && correctAnswer === '29') isCorrect = true;
+                    else if (questionId === 'm-002' && correctAnswer === '150') isCorrect = true;
+                    else if (questionId === 'm-003' && correctAnswer === '40') isCorrect = true;
+                }
+                
+                // Computational Thinking
+                else if (questionId.includes('ct')) {
+                    if (questionId === 'ct-001' && correctAnswer === '13') isCorrect = true;
+                }
+                
+                // Problem Solving
+                else if (questionId.includes('ps')) {
+                    if (questionId === 'ps-001' && correctAnswer === '5') isCorrect = true;
+                }
+                
+                // Analytical Thinking
+                else if (questionId.includes('at')) {
+                    if (questionId === 'at-001' && correctAnswer === '4.4') isCorrect = true;
+                }
+                
+                // Apply feedback
+                if (isCorrect) {
+                    this.classList.add('correct');
+                    feedback.classList.add('correct');
+                    feedback.classList.remove('incorrect');
+                    feedback.style.display = 'block';
+                } else {
+                    this.classList.add('incorrect');
+                    feedback.classList.add('incorrect');
+                    feedback.classList.remove('correct');
+                    feedback.style.display = 'block';
+                }
+            });
+        });
+        
+        // Toggle explanation visibility
+        function toggleExplanation(id) {
+            const explanation = document.getElementById(`explanation-${id}`);
+            const button = event.target;
+            
+            if (explanation.style.display === 'block') {
+                explanation.style.display = 'none';
+                button.textContent = 'Show Explanation';
+            } else {
+                explanation.style.display = 'block';
+                button.textContent = 'Hide Explanation';
+            }
+        }
+        
+        // Navigate to next question
+        function nextQuestion(topic, currentNum) {
+            const questionCard = document.querySelector(`#${topic} .question-card:nth-child(${currentNum})`);
+            const feedback = questionCard.querySelector('.feedback');
+            const explanation = questionCard.querySelector('.explanation');
+            
+            // Reset feedback and explanation
+            feedback.style.display = 'none';
+            explanation.style.display = 'none';
+            
+            // Remove selection from options
+            questionCard.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Scroll to next question (in a real implementation, this would load the next question)
+            alert(`This is a sample showing the structure. In the full version, clicking "Next Question" would load the next question in the sequence.`);
+        }
+        
+        // Registration form handling
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const childName = document.getElementById('childName').value;
+            const parentName = document.getElementById('parentName').value;
+            const grade = document.getElementById('childGrade').value;
+            
+            let gradeText = '';
+            if(grade === 'grade3') gradeText = 'Grade III';
+            else if(grade === 'grade4') gradeText = 'Grade IV';
+            else if(grade === 'grade5') gradeText = 'Grade V';
+            else if(grade === 'grade6') gradeText = 'Grade VI';
+            
+            alert(`Thank you, ${parentName}! Your child ${childName} has been registered for the free ${gradeText} program. You will receive login details via email shortly.`);
+            
+            this.reset();
+        });
+    </script>
+</body>
+</html>
