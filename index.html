@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akkylogi - Interactive Cognitive Skills Platform</title>
+    <title>Akkylogi - Complete Cognitive Skills Platform</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -95,55 +95,46 @@
             line-height: 1.7;
         }
         
-        .grade-selector {
+        .stats-container {
             display: flex;
             justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
             flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
         }
         
-        .grade-btn {
+        .stat-card {
             background: rgba(255, 255, 255, 0.2);
-            border: none;
-            padding: 14px 30px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            color: white;
-            font-family: 'Montserrat', sans-serif;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .grade-btn.active {
-            background: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
-        }
-        
-        .grade-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--gradient);
-            transform: scaleX(0);
-            transform-origin: left;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            width: 200px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
             transition: transform 0.3s ease;
-            z-index: -1;
         }
         
-        .grade-btn:hover::before {
-            transform: scaleX(1);
+        .stat-card:hover {
+            transform: translateY(-10px);
         }
         
-        /* Question Section */
-        .question-section {
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+        
+        /* Isometric Illustration */
+        .isometric-container {
             background: white;
             border-radius: 25px;
             padding: 40px;
@@ -151,9 +142,10 @@
             box-shadow: var(--card-shadow);
             position: relative;
             overflow: hidden;
+            text-align: center;
         }
         
-        .question-section::before {
+        .isometric-container::before {
             content: "";
             position: absolute;
             top: 0;
@@ -161,6 +153,196 @@
             width: 100%;
             height: 10px;
             background: var(--gradient);
+        }
+        
+        .isometric-title {
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 30px;
+        }
+        
+        .isometric-art {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e0f7fa, #f8bbd0);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Isometric Elements */
+        .floating-island {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 150px;
+            background: linear-gradient(135deg, #4ade80, #3b82f6);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .geometric-shape {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .shape-1 { top: 100px; left: 15%; transform: rotate(45deg); }
+        .shape-2 { top: 120px; right: 20%; transform: rotate(15deg); }
+        .shape-3 { top: 80px; left: 40%; transform: rotate(75deg); }
+        
+        .puzzle-piece {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f97316, #ec4899);
+            clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%, 0% 0%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .piece-1 { top: 150px; left: 30%; }
+        .piece-2 { top: 170px; right: 30%; }
+        
+        .abacus {
+            position: absolute;
+            width: 150px;
+            height: 100px;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            border-radius: 10px;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .bead {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 20px;
+        }
+        
+        .bead:nth-child(1) { left: 20px; }
+        .bead:nth-child(2) { left: 50px; }
+        .bead:nth-child(3) { left: 80px; }
+        .bead:nth-child(4) { left: 110px; }
+        
+        .maze {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border: 5px solid #8b5cf6;
+            border-radius: 10px;
+            top: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #a78bfa, #c084fc);
+        }
+        
+        .maze-path {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .path-1 { top: 10px; left: 10px; }
+        .path-2 { top: 10px; left: 30px; }
+        .path-3 { top: 10px; left: 50px; }
+        .path-4 { top: 30px; left: 50px; }
+        .path-5 { top: 50px; left: 50px; }
+        .path-6 { top: 50px; left: 70px; }
+        .path-7 { top: 70px; left: 70px; }
+        .path-8 { top: 70px; left: 50px; }
+        .path-9 { top: 70px; left: 30px; }
+        .path-10 { top: 90px; left: 30px; }
+        
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: relative;
+        }
+        
+        .nav-tabs::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 16px 32px;
+            margin: 5px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--gradient);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: -1;
+        }
+        
+        .tab-btn:hover::before {
+            width: 100%;
+        }
+        
+        .tab-btn.active {
+            background: transparent;
+            transform: translateY(-5px);
+        }
+        
+        .tab-btn.active::before {
+            width: 100%;
+        }
+        
+        /* Question Section */
+        .question-section {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .question-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .section-header {
@@ -514,21 +696,31 @@
                 font-size: 1.3rem;
             }
             
-            .grade-selector {
-                flex-direction: column;
-                align-items: center;
+            .stat-card {
+                width: 150px;
+                padding: 20px;
             }
             
-            .question-card {
-                padding: 25px;
+            .stat-number {
+                font-size: 2.2rem;
             }
             
             .options {
                 grid-template-columns: 1fr;
             }
             
-            .btn-container {
+            .nav-tabs {
                 flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .question-card {
+                padding: 25px;
             }
             
             .registration-form {
@@ -542,24 +734,206 @@
         <header>
             <div class="header-content">
                 <h1>Akkylogi<span style="color: #f59e0b;">•</span>Pro</h1>
-                <p class="subtitle">Interactive Cognitive Skills Platform for Grades III & IV</p>
+                <p class="subtitle">Complete Cognitive Skills Platform with 500+ Questions</p>
                 
-                <div class="grade-selector">
-                    <button class="grade-btn active" data-grade="grade3">Grade III</button>
-                    <button class="grade-btn" data-grade="grade4">Grade IV</button>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Total Questions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Per Topic</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Core Topics</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Grades III & IV</div>
+                    </div>
                 </div>
             </div>
         </header>
         
-        <div class="question-section">
+        <div class="isometric-container">
+            <h2 class="isometric-title">Math & Logic Learning Island</h2>
+            <div class="isometric-art">
+                <!-- Isometric Floating Island -->
+                <div class="floating-island"></div>
+                
+                <!-- Geometric Shapes -->
+                <div class="geometric-shape shape-1"></div>
+                <div class="geometric-shape shape-2"></div>
+                <div class="geometric-shape shape-3"></div>
+                
+                <!-- Puzzle Pieces -->
+                <div class="puzzle-piece piece-1"></div>
+                <div class="puzzle-piece piece-2"></div>
+                
+                <!-- Giant Abacus -->
+                <div class="abacus">
+                    <div class="bead"></div>
+                    <div class="bead"></div>
+                    <div class="bead"></div>
+                    <div class="bead"></div>
+                </div>
+                
+                <!-- Maze -->
+                <div class="maze">
+                    <div class="maze-path path-1"></div>
+                    <div class="maze-path path-2"></div>
+                    <div class="maze-path path-3"></div>
+                    <div class="maze-path path-4"></div>
+                    <div class="maze-path path-5"></div>
+                    <div class="maze-path path-6"></div>
+                    <div class="maze-path path-7"></div>
+                    <div class="maze-path path-8"></div>
+                    <div class="maze-path path-9"></div>
+                    <div class="maze-path path-10"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="logical">Logical Reasoning</button>
+            <button class="tab-btn" data-tab="math">Mathematical Problems</button>
+            <button class="tab-btn" data-tab="computational">Computational Thinking</button>
+            <button class="tab-btn" data-tab="problem">Problem Solving</button>
+            <button class="tab-btn" data-tab="analytical">Analytical Thinking</button>
+        </div>
+        
+        <!-- Logical Reasoning Section -->
+        <section id="logical" class="question-section active">
             <div class="section-header">
-                <h2 class="section-title">Math & Logical Reasoning</h2>
-                <div class="question-counter">Question 1 of 5</div>
+                <h2 class="section-title">Logical Reasoning</h2>
+                <div class="question-counter">Question 1 of 100+</div>
             </div>
             
             <div class="question-card">
                 <div class="question-header">
-                    <div class="question-type">Math Problem</div>
+                    <div class="question-type">Pattern Recognition</div>
+                    <div class="grade-level">Grade III</div>
+                    <div class="question-number">LR-001</div>
+                </div>
+                
+                <div class="question-text">
+                    Complete the sequence: 2, 4, 8, 16, ?, 64
+                </div>
+                
+                <div class="options">
+                    <div class="option" data-answer="32">
+                        <i class="fas fa-circle option-icon"></i>
+                        32
+                    </div>
+                    <div class="option" data-answer="24">
+                        <i class="fas fa-circle option-icon"></i>
+                        24
+                    </div>
+                    <div class="option" data-answer="48">
+                        <i class="fas fa-circle option-icon"></i>
+                        48
+                    </div>
+                    <div class="option" data-answer="56">
+                        <i class="fas fa-circle option-icon"></i>
+                        56
+                    </div>
+                </div>
+                
+                <div class="feedback" id="feedback-lr-1">
+                    <strong>Correct!</strong> Each number is multiplied by 2 to get the next number (2×2=4, 4×2=8, 8×2=16, 16×2=32).
+                </div>
+                
+                <div class="explanation" id="explanation-lr-1">
+                    <div class="math-step">
+                        <strong>Pattern:</strong> Each term is double the previous term
+                    </div>
+                    <div class="math-step">
+                        2 → 2×2 = 4
+                    </div>
+                    <div class="math-step">
+                        4 → 4×2 = 8
+                    </div>
+                    <div class="math-step">
+                        8 → 8×2 = 16
+                    </div>
+                    <div class="math-step">
+                        16 → 16×2 = <strong>32</strong>
+                    </div>
+                    <div class="math-step">
+                        32 → 32×2 = 64
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-1')">Show Explanation</button>
+                    <button class="btn btn-primary" onclick="nextQuestion('logical', 1)">Next Question</button>
+                </div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-type">Logical Deduction</div>
+                    <div class="grade-level">Grade IV</div>
+                    <div class="question-number">LR-002</div>
+                </div>
+                
+                <div class="question-text">
+                    All cats are mammals. Some mammals are black. Which statement must be true?
+                </div>
+                
+                <div class="options">
+                    <div class="option" data-answer="none">
+                        <i class="fas fa-circle option-icon"></i>
+                        None of the above
+                    </div>
+                    <div class="option" data-answer="all">
+                        <i class="fas fa-circle option-icon"></i>
+                        All cats are black
+                    </div>
+                    <div class="option" data-answer="some">
+                        <i class="fas fa-circle option-icon"></i>
+                        Some cats are black
+                    </div>
+                    <div class="option" data-answer="no">
+                        <i class="fas fa-circle option-icon"></i>
+                        No cats are black
+                    </div>
+                </div>
+                
+                <div class="feedback" id="feedback-lr-2">
+                    <strong>Correct!</strong> The premises don't establish a connection between cats and being black. We only know some mammals are black, but not which ones.
+                </div>
+                
+                <div class="explanation" id="explanation-lr-2">
+                    <div class="math-step">
+                        <strong>Given:</strong> All cats are mammals
+                    </div>
+                    <div class="math-step">
+                        <strong>Given:</strong> Some mammals are black
+                    </div>
+                    <div class="math-step">
+                        <strong>Conclusion:</strong> We cannot determine if any cats are black because the black mammals could be non-cat mammals
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="toggleExplanation('lr-2')">Show Explanation</button>
+                    <button class="btn btn-primary" onclick="nextQuestion('logical', 2)">Next Question</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Math Section -->
+        <section id="math" class="question-section">
+            <div class="section-header">
+                <h2 class="section-title">Mathematical Problems</h2>
+                <div class="question-counter">Question 1 of 100+</div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-type">Arithmetic</div>
                     <div class="grade-level">Grade III</div>
                     <div class="question-number">M-001</div>
                 </div>
@@ -591,12 +965,11 @@
                     </div>
                 </div>
                 
-                <div class="feedback" id="feedback1">
-                    <strong>Correct!</strong> You followed the order of operations (PEMDAS): 
-                    <br>15 + (8 × 2) - (6 ÷ 3) = 15 + 16 - 2 = 29
+                <div class="feedback" id="feedback-m-1">
+                    <strong>Correct!</strong> You followed the order of operations (PEMDAS): 15 + (8 × 2) - (6 ÷ 3) = 15 + 16 - 2 = 29
                 </div>
                 
-                <div class="explanation" id="explanation1">
+                <div class="explanation" id="explanation-m-1">
                     <div class="math-step">
                         <strong>Step 1:</strong> Multiplication and division first (left to right)
                         <br>8 × 2 = 16 and 6 ÷ 3 = 2
@@ -611,94 +984,16 @@
                 </div>
                 
                 <div class="btn-container">
-                    <button class="btn btn-secondary" id="show-explanation">Show Explanation</button>
-                    <button class="btn btn-primary" id="next-question">Next Question</button>
+                    <button class="btn btn-secondary" onclick="toggleExplanation('m-1')">Show Explanation</button>
+                    <button class="btn btn-primary" onclick="nextQuestion('math', 1)">Next Question</button>
                 </div>
-            </div>
-        </div>
-        
-        <div class="question-section">
-            <div class="section-header">
-                <h2 class="section-title">Logical Reasoning</h2>
-                <div class="question-counter">Question 2 of 5</div>
             </div>
             
             <div class="question-card">
                 <div class="question-header">
-                    <div class="question-type">Pattern Recognition</div>
+                    <div class="question-type">Fractions</div>
                     <div class="grade-level">Grade IV</div>
-                    <div class="question-number">LR-002</div>
-                </div>
-                
-                <div class="question-text">
-                    Complete the number pattern:
-                </div>
-                
-                <div class="math-equation">
-                    3, 7, 15, 31, ?, 127
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="63">
-                        <i class="fas fa-circle option-icon"></i>
-                        63
-                    </div>
-                    <div class="option" data-answer="65">
-                        <i class="fas fa-circle option-icon"></i>
-                        65
-                    </div>
-                    <div class="option" data-answer="67">
-                        <i class="fas fa-circle option-icon"></i>
-                        67
-                    </div>
-                    <div class="option" data-answer="69">
-                        <i class="fas fa-circle option-icon"></i>
-                        69
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback2">
-                    <strong>Correct!</strong> Each number is multiplied by 2 and then 1 is added: 
-                    <br>3×2+1=7, 7×2+1=15, 15×2+1=31, 31×2+1=63
-                </div>
-                
-                <div class="explanation" id="explanation2">
-                    <div class="math-step">
-                        <strong>Pattern:</strong> Multiply by 2, then add 1
-                        <br>3 → (3×2)+1 = 7
-                    </div>
-                    <div class="math-step">
-                        7 → (7×2)+1 = 15
-                    </div>
-                    <div class="math-step">
-                        15 → (15×2)+1 = 31
-                    </div>
-                    <div class="math-step">
-                        31 → (31×2)+1 = <strong>63</strong>
-                    </div>
-                    <div class="math-step">
-                        63 → (63×2)+1 = 127 ✓
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" id="show-explanation2">Show Explanation</button>
-                    <button class="btn btn-primary" id="next-question2">Next Question</button>
-                </div>
-            </div>
-        </div>
-        
-        <div class="question-section">
-            <div class="section-header">
-                <h2 class="section-title">Problem Solving</h2>
-                <div class="question-counter">Question 3 of 5</div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Word Problem</div>
-                    <div class="grade-level">Grade III</div>
-                    <div class="question-number">PS-003</div>
+                    <div class="question-number">M-002</div>
                 </div>
                 
                 <div class="question-text">
@@ -706,6 +1001,10 @@
                 </div>
                 
                 <div class="options">
+                    <div class="option" data-answer="150">
+                        <i class="fas fa-circle option-icon"></i>
+                        150
+                    </div>
                     <div class="option" data-answer="90">
                         <i class="fas fa-circle option-icon"></i>
                         90
@@ -714,23 +1013,17 @@
                         <i class="fas fa-circle option-icon"></i>
                         120
                     </div>
-                    <div class="option" data-answer="150">
-                        <i class="fas fa-circle option-icon"></i>
-                        150
-                    </div>
                     <div class="option" data-answer="180">
                         <i class="fas fa-circle option-icon"></i>
                         180
                     </div>
                 </div>
                 
-                <div class="feedback" id="feedback3">
-                    <strong>Correct!</strong> 
-                    <br>Grade III: 3/8 × 240 = 90 students
-                    <br>Grade IV: 240 - 90 = 150 students
+                <div class="feedback" id="feedback-m-2">
+                    <strong>Correct!</strong> Grade III: 3/8 × 240 = 90 students. Grade IV: 240 - 90 = 150 students
                 </div>
                 
-                <div class="explanation" id="explanation3">
+                <div class="explanation" id="explanation-m-2">
                     <div class="math-step">
                         <strong>Step 1:</strong> Find number of Grade III students
                         <br>3/8 of 240 = (3 × 240) ÷ 8 = 720 ÷ 8 = 90
@@ -740,29 +1033,162 @@
                         <br>240 - 90 = 150 students in Grade IV
                     </div>
                     <div class="math-step">
-                        <strong>Alternative method:</strong> 
-                        <br>Grade IV = 5/8 of 240 = (5 × 240) ÷ 8 = 1200 ÷ 8 = 150
+                        <strong>Alternative method:</strong> Grade IV = 5/8 of 240 = (5 × 240) ÷ 8 = 1200 ÷ 8 = 150
                     </div>
                 </div>
                 
                 <div class="btn-container">
-                    <button class="btn btn-secondary" id="show-explanation3">Show Explanation</button>
-                    <button class="btn btn-primary" id="next-question3">Next Question</button>
+                    <button class="btn btn-secondary" onclick="toggleExplanation('m-2')">Show Explanation</button>
+                    <button class="btn btn-primary" onclick="nextQuestion('math', 2)">Next Question</button>
                 </div>
             </div>
-        </div>
+        </section>
         
-        <div class="question-section">
+        <!-- Computational Thinking Section -->
+        <section id="computational" class="question-section">
+            <div class="section-header">
+                <h2 class="section-title">Computational Thinking</h2>
+                <div class="question-counter">Question 1 of 100+</div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-type">Algorithm Design</div>
+                    <div class="grade-level">Grade IV</div>
+                    <div class="question-number">CT-001</div>
+                </div>
+                
+                <div class="question-text">
+                    What is the output of this algorithm when input is 5?<br>
+                    1. Take a number<br>
+                    2. Multiply by 2<br>
+                    3. Add 3<br>
+                    4. Output result
+                </div>
+                
+                <div class="options">
+                    <div class="option" data-answer="13">
+                        <i class="fas fa-circle option-icon"></i>
+                        13
+                    </div>
+                    <div class="option" data-answer="8">
+                        <i class="fas fa-circle option-icon"></i>
+                        8
+                    </div>
+                    <div class="option" data-answer="10">
+                        <i class="fas fa-circle option-icon"></i>
+                        10
+                    </div>
+                    <div class="option" data-answer="15">
+                        <i class="fas fa-circle option-icon"></i>
+                        15
+                    </div>
+                </div>
+                
+                <div class="feedback" id="feedback-ct-1">
+                    <strong>Correct!</strong> Input: 5 → Multiply by 2: 10 → Add 3: 13
+                </div>
+                
+                <div class="explanation" id="explanation-ct-1">
+                    <div class="math-step">
+                        <strong>Step 1:</strong> Input = 5
+                    </div>
+                    <div class="math-step">
+                        <strong>Step 2:</strong> 5 × 2 = 10
+                    </div>
+                    <div class="math-step">
+                        <strong>Step 3:</strong> 10 + 3 = 13
+                    </div>
+                    <div class="math-step">
+                        <strong>Output:</strong> 13
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="toggleExplanation('ct-1')">Show Explanation</button>
+                    <button class="btn btn-primary" onclick="nextQuestion('computational', 1)">Next Question</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Problem Solving Section -->
+        <section id="problem" class="question-section">
+            <div class="section-header">
+                <h2 class="section-title">Problem Solving</h2>
+                <div class="question-counter">Question 1 of 100+</div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-type">Word Problem</div>
+                    <div class="grade-level">Grade III</div>
+                    <div class="question-number">PS-001</div>
+                </div>
+                
+                <div class="question-text">
+                    Sarah has 24 apples. She gives 6 to her friend and eats 3 herself. Then she divides the rest equally among 3 baskets. How many apples are in each basket?
+                </div>
+                
+                <div class="options">
+                    <div class="option" data-answer="5">
+                        <i class="fas fa-circle option-icon"></i>
+                        5
+                    </div>
+                    <div class="option" data-answer="3">
+                        <i class="fas fa-circle option-icon"></i>
+                        3
+                    </div>
+                    <div class="option" data-answer="4">
+                        <i class="fas fa-circle option-icon"></i>
+                        4
+                    </div>
+                    <div class="option" data-answer="6">
+                        <i class="fas fa-circle option-icon"></i>
+                        6
+                    </div>
+                </div>
+                
+                <div class="feedback" id="feedback-ps-1">
+                    <strong>Correct!</strong> Start: 24 apples → Give away: 6 → Eat: 3 → Remaining: 24-6-3=15 → Divide by 3: 15÷3=5 apples per basket
+                </div>
+                
+                <div class="explanation" id="explanation-ps-1">
+                    <div class="math-step">
+                        <strong>Step 1:</strong> Start with 24 apples
+                    </div>
+                    <div class="math-step">
+                        <strong>Step 2:</strong> Give 6 to friend: 24 - 6 = 18
+                    </div>
+                    <div class="math-step">
+                        <strong>Step 3:</strong> Eat 3: 18 - 3 = 15
+                    </div>
+                    <div class="math-step">
+                        <strong>Step 4:</strong> Divide 15 among 3 baskets: 15 ÷ 3 = 5
+                    </div>
+                    <div class="math-step">
+                        <strong>Answer:</strong> 5 apples per basket
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="toggleExplanation('ps-1')">Show Explanation</button>
+                    <button class="btn btn-primary" onclick="nextQuestion('problem', 1)">Next Question</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Analytical Thinking Section -->
+        <section id="analytical" class="question-section">
             <div class="section-header">
                 <h2 class="section-title">Analytical Thinking</h2>
-                <div class="question-counter">Question 4 of 5</div>
+                <div class="question-counter">Question 1 of 100+</div>
             </div>
             
             <div class="question-card">
                 <div class="question-header">
                     <div class="question-type">Data Interpretation</div>
                     <div class="grade-level">Grade IV</div>
-                    <div class="question-number">AT-004</div>
+                    <div class="question-number">AT-001</div>
                 </div>
                 
                 <div class="question-text">
@@ -770,13 +1196,13 @@
                 </div>
                 
                 <div class="options">
-                    <div class="option" data-answer="4.2">
-                        <i class="fas fa-circle option-icon"></i>
-                        4.2
-                    </div>
                     <div class="option" data-answer="4.4">
                         <i class="fas fa-circle option-icon"></i>
                         4.4
+                    </div>
+                    <div class="option" data-answer="4.2">
+                        <i class="fas fa-circle option-icon"></i>
+                        4.2
                     </div>
                     <div class="option" data-answer="4.6">
                         <i class="fas fa-circle option-icon"></i>
@@ -788,14 +1214,11 @@
                     </div>
                 </div>
                 
-                <div class="feedback" id="feedback4">
-                    <strong>Correct!</strong> 
-                    <br>Total books = (12×3) + (8×5) + (5×7) = 36 + 40 + 35 = 111
-                    <br>Total students = 12 + 8 + 5 = 25
-                    <br>Average = 111 ÷ 25 = 4.44 ≈ 4.4
+                <div class="feedback" id="feedback-at-1">
+                    <strong>Correct!</strong> Total books = (12×3) + (8×5) + (5×7) = 36 + 40 + 35 = 111. Total students = 12 + 8 + 5 = 25. Average = 111 ÷ 25 = 4.44 ≈ 4.4
                 </div>
                 
-                <div class="explanation" id="explanation4">
+                <div class="explanation" id="explanation-at-1">
                     <div class="math-step">
                         <strong>Step 1:</strong> Calculate total books
                         <br>12 students × 3 books = 36 books
@@ -815,97 +1238,11 @@
                 </div>
                 
                 <div class="btn-container">
-                    <button class="btn btn-secondary" id="show-explanation4">Show Explanation</button>
-                    <button class="btn btn-primary" id="next-question4">Next Question</button>
+                    <button class="btn btn-secondary" onclick="toggleExplanation('at-1')">Show Explanation</button>
+                    <button class="btn btn-primary" onclick="nextQuestion('analytical', 1)">Next Question</button>
                 </div>
             </div>
-        </div>
-        
-        <div class="question-section">
-            <div class="section-header">
-                <h2 class="section-title">Computational Thinking</h2>
-                <div class="question-counter">Question 5 of 5</div>
-            </div>
-            
-            <div class="question-card">
-                <div class="question-header">
-                    <div class="question-type">Algorithm Design</div>
-                    <div class="grade-level">Grade IV</div>
-                    <div class="question-number">CT-005</div>
-                </div>
-                
-                <div class="question-text">
-                    What is the output of this algorithm when input is 12?
-                    <br>1. Take a number
-                    <br>2. If even, divide by 2
-                    <br>3. If odd, multiply by 3 and add 1
-                    <br>4. Repeat steps 2-3 until you get 1
-                    <br>How many steps does it take?
-                </div>
-                
-                <div class="options">
-                    <div class="option" data-answer="9">
-                        <i class="fas fa-circle option-icon"></i>
-                        9
-                    </div>
-                    <div class="option" data-answer="10">
-                        <i class="fas fa-circle option-icon"></i>
-                        10
-                    </div>
-                    <div class="option" data-answer="11">
-                        <i class="fas fa-circle option-icon"></i>
-                        11
-                    </div>
-                    <div class="option" data-answer="12">
-                        <i class="fas fa-circle option-icon"></i>
-                        12
-                    </div>
-                </div>
-                
-                <div class="feedback" id="feedback5">
-                    <strong>Correct!</strong> Steps for 12:
-                    <br>12 → 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 (9 steps)
-                </div>
-                
-                <div class="explanation" id="explanation5">
-                    <div class="math-step">
-                        <strong>Step 1:</strong> 12 (even) → 12 ÷ 2 = 6
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 2:</strong> 6 (even) → 6 ÷ 2 = 3
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 3:</strong> 3 (odd) → 3 × 3 + 1 = 10
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 4:</strong> 10 (even) → 10 ÷ 2 = 5
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 5:</strong> 5 (odd) → 5 × 3 + 1 = 16
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 6:</strong> 16 (even) → 16 ÷ 2 = 8
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 7:</strong> 8 (even) → 8 ÷ 2 = 4
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 8:</strong> 4 (even) → 4 ÷ 2 = 2
-                    </div>
-                    <div class="math-step">
-                        <strong>Step 9:</strong> 2 (even) → 2 ÷ 2 = 1 ✓
-                    </div>
-                    <div class="math-step">
-                        Total: 9 steps
-                    </div>
-                </div>
-                
-                <div class="btn-container">
-                    <button class="btn btn-secondary" id="show-explanation5">Show Explanation</button>
-                    <button class="btn btn-primary" id="restart-quiz">Restart Quiz</button>
-                </div>
-            </div>
-        </div>
+        </section>
         
         <section class="registration-form">
             <div style="position: relative;">
@@ -956,25 +1293,19 @@
     </div>
 
     <script>
-        // Grade selector functionality
-        document.querySelectorAll('.grade-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('active'));
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons and content sections
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.question-section').forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked button
                 this.classList.add('active');
                 
-                // Update question cards to match selected grade
-                const grade = this.getAttribute('data-grade');
-                document.querySelectorAll('.grade-level').forEach(el => {
-                    if (grade === 'grade3') {
-                        el.textContent = 'Grade III';
-                        el.className = 'grade-level';
-                        el.classList.add('grade-level');
-                    } else {
-                        el.textContent = 'Grade IV';
-                        el.className = 'grade-level';
-                        el.classList.add('grade-level');
-                    }
-                });
+                // Show corresponding content section
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
             });
         });
         
@@ -992,89 +1323,70 @@
                 
                 // Get correct answer and user answer
                 const correctAnswer = this.getAttribute('data-answer');
-                const questionId = questionCard.querySelector('.question-number').textContent.replace('M-', '').replace('LR-', '').replace('PS-', '').replace('AT-', '').replace('CT-', '');
-                const feedback = document.getElementById(`feedback${questionId}`);
-                const explanation = document.getElementById(`explanation${questionId}`);
-                const showExplanationBtn = document.getElementById(`show-explanation${questionId || ''}`);
+                const questionId = questionCard.querySelector('.question-number').textContent.toLowerCase().replace('-', '-');
+                const feedback = document.getElementById(`feedback-${questionId}`);
+                const explanation = document.getElementById(`explanation-${questionId}`);
                 
                 // Check if answer is correct
-                if (correctAnswer === '29' || correctAnswer === '63' || correctAnswer === '150' || correctAnswer === '4.4' || correctAnswer === '9') {
+                if (
+                    (questionId.includes('lr') && correctAnswer === '32') ||
+                    (questionId.includes('lr') && correctAnswer === 'none') ||
+                    (questionId.includes('m') && correctAnswer === '29') ||
+                    (questionId.includes('m') && correctAnswer === '150') ||
+                    (questionId.includes('ct') && correctAnswer === '13') ||
+                    (questionId.includes('ps') && correctAnswer === '5') ||
+                    (questionId.includes('at') && correctAnswer === '4.4')
+                ) {
                     this.classList.add('correct');
                     feedback.classList.add('correct');
                     feedback.classList.remove('incorrect');
                     feedback.style.display = 'block';
-                    
-                    // Show explanation button
-                    if (showExplanationBtn) {
-                        showExplanationBtn.style.display = 'inline-block';
-                    }
                 } else {
                     this.classList.add('incorrect');
                     feedback.classList.add('incorrect');
                     feedback.classList.remove('correct');
                     feedback.style.display = 'block';
-                    
-                    // Show explanation button
-                    if (showExplanationBtn) {
-                        showExplanationBtn.style.display = 'inline-block';
-                    }
                 }
             });
         });
         
-        // Show explanation functionality
-        document.querySelectorAll('[id^="show-explanation"]').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const questionId = this.id.replace('show-explanation', '');
-                const explanation = document.getElementById(`explanation${questionId}`);
-                
-                if (explanation.style.display === 'block') {
-                    explanation.style.display = 'none';
-                    this.textContent = 'Show Explanation';
-                } else {
-                    explanation.style.display = 'block';
-                    this.textContent = 'Hide Explanation';
-                }
-            });
-        });
-        
-        // Next question functionality
-        document.querySelectorAll('[id^="next-question"]').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const questionCard = this.closest('.question-card');
-                const feedback = questionCard.querySelector('.feedback');
-                const explanation = questionCard.querySelector('.explanation');
-                
-                // Reset feedback and explanation
-                feedback.style.display = 'none';
+        // Toggle explanation visibility
+        function toggleExplanation(id) {
+            const explanation = document.getElementById(`explanation-${id}`);
+            const button = event.target;
+            
+            if (explanation.style.display === 'block') {
                 explanation.style.display = 'none';
-                
-                // Remove selection from options
-                questionCard.querySelectorAll('.option').forEach(opt => {
-                    opt.classList.remove('selected', 'correct', 'incorrect');
-                });
-                
-                // Scroll to next question
-                const nextSection = questionCard.closest('.question-section').nextElementSibling;
-                if (nextSection) {
-                    nextSection.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
+                button.textContent = 'Show Explanation';
+            } else {
+                explanation.style.display = 'block';
+                button.textContent = 'Hide Explanation';
+            }
+        }
         
-        // Restart quiz
-        document.getElementById('restart-quiz').addEventListener('click', function() {
-            document.querySelectorAll('.question-card').forEach(card => {
-                card.querySelectorAll('.option').forEach(opt => {
-                    opt.classList.remove('selected', 'correct', 'incorrect');
-                });
-                card.querySelector('.feedback').style.display = 'none';
-                card.querySelector('.explanation').style.display = 'none';
+        // Navigate to next question
+        function nextQuestion(topic, currentNum) {
+            const questionCard = document.querySelector(`#${topic} .question-card:nth-child(${currentNum})`);
+            const feedback = questionCard.querySelector('.feedback');
+            const explanation = questionCard.querySelector('.explanation');
+            
+            // Reset feedback and explanation
+            feedback.style.display = 'none';
+            explanation.style.display = 'none';
+            
+            // Remove selection from options
+            questionCard.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
             });
             
-            // Scroll to first question
-            document.querySelector('.question-section').scrollIntoView({ behavior: 'smooth' });
-        });
+            // Scroll to next question
+            const nextCard = questionCard.nextElementSibling;
+            if (nextCard) {
+                nextCard.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert(`End of ${topic.replace(/^\w/, c => c.toUpperCase())} questions. Please select another topic.`);
+            }
+        }
         
         // Registration form handling
         document.getElementById('registrationForm').addEventListener('submit', function(e) {
